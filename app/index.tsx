@@ -4,47 +4,47 @@ import AsyncStorage from "@react-native-async-storage/async-storage"
 
 export default function Home() {
     const [value, setValue] = useState("")
-    const [animalName, setAnimalName] = useState("")
+    const [sportsName, setSportsName] = useState("")
 
     useEffect(() => {
-        loadAnimal()
+        loadSports()
     }, [])
 
-    async function saveAnimal() {
-        await AsyncStorage.setItem("animal", value)
-        setAnimalName(value)
+    async function saveSports() {
+        await AsyncStorage.setItem("sports", value)
+        setSportsName(value)
         setValue("")
     }
 
-    async function loadAnimal() {
-        const a = await AsyncStorage.getItem("animal")
+    async function loadSports() {
+        const s = await AsyncStorage.getItem("sports")
         // setAnimalName(a!.toString())
-        if (a == "") {
-            setAnimalName("")
+        if (s == "") {
+            setSportsName("")
         } else {
-            setAnimalName(a!)
+            setSportsName(s!)
         }
     }
 
-    async function removeAnimal() {
-        await AsyncStorage.removeItem("animal")
-        setAnimalName("")
+    async function removeSports() {
+        await AsyncStorage.removeItem("sports")
+        setSportsName("")
     }
 
     return (
         <View style={myStyles.container}>
 
             <Text>
-                Animal : {animalName}
+                Sports : {sportsName}
             </Text>
 
             <TextInput style={myStyles.input} value={value} onChangeText={setValue} />
 
-            <TouchableOpacity onPress={saveAnimal}>
+            <TouchableOpacity onPress={saveSports} style={myStyles.button1}>
                 <Text>บันทึก</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity onPress={removeAnimal}>
+            <TouchableOpacity onPress={removeSports} style={myStyles.button2}>
                 <Text>ลบ</Text>
             </TouchableOpacity>
         </View>
@@ -55,11 +55,27 @@ const myStyles = StyleSheet.create({
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        gap: 10
+        gap: 10,
+        backgroundColor:"pink"
     },
     input: {
         borderWidth: 1,
         width: "80%",
-        borderRadius: 20
+        borderRadius: 20,
+        backgroundColor:"white"
+    },
+    button1: {
+        backgroundColor:"limegreen",
+        padding:8,
+        borderRadius:10,
+        width:100,
+        alignItems:"center",
+    },
+    button2: {
+        backgroundColor:"red",
+        padding:8,
+        borderRadius:10,
+        width:100,
+        alignItems:"center"
     }
 })
